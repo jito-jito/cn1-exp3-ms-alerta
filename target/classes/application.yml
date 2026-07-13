@@ -1,0 +1,28 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: microservicio-alerta
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:oracle:thin:@(description=(retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1521)(host=adb.sa-santiago-1.oraclecloud.com))(connect_data=(service_name=gf1a2e579ee1154_w7nzg15xfk26yrdh_low.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))}
+    username: ${SPRING_DATASOURCE_USERNAME:ADMIN}
+    password: ${SPRING_DATASOURCE_PASSWORD:d^4$$K1PfG1Ib}
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER_CLASS_NAME:oracle.jdbc.OracleDriver}
+  jpa:
+    database-platform: ${SPRING_JPA_DATABASE_PLATFORM:org.hibernate.dialect.OracleDialect}
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:update}
+    show-sql: true
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: alerta-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: latest
+
+app:
+  kafka:
+    topics:
+      input: alertas
